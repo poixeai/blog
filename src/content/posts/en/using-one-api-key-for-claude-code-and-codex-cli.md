@@ -58,4 +58,10 @@ Then export your key as `K_CODEX`. Here the base URL includes `/v1`, and `wire_a
 
 More setup notes: [docs.poixe.com](https://docs.poixe.com) · Platform: [poixe.com](https://poixe.com)
 
-*Disclosure: written by the Poixe team.*
+## Sources
+
+- Claude Code setup with Poixe AI: https://docs.poixe.com/cn/use-cases/code/claude-code
+- Codex CLI setup with Poixe AI: https://docs.poixe.com/cn/use-cases/code/codex
+- Base URLs and request timeout: https://docs.poixe.com/cn/api-reference/introduction/base-url
+- Pricing (platform rate and model list): https://poixe.com/pricing
+- Free models and quotas: https://poixe.com/products/free

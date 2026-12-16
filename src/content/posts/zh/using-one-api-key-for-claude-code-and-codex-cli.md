@@ -58,4 +58,10 @@ env_key = "K_CODEX"
 
 更多配置说明：[docs.poixe.com](https://docs.poixe.com) · 平台：[poixe.com](https://poixe.com)
 
-*利益披露：本文由 Poixe 团队撰写。*
+## 参考来源
+
+- Claude Code 接入文档：https://docs.poixe.com/cn/use-cases/code/claude-code
+- Codex CLI 接入文档：https://docs.poixe.com/cn/use-cases/code/codex
+- 接口地址与超时说明：https://docs.poixe.com/cn/api-reference/introduction/base-url
+- 价格与模型列表：https://poixe.com/pricing
+- 免费模型与额度：https://poixe.com/products/free

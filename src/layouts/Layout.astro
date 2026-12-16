@@ -1,4 +1,5 @@
 ---
+import { getUiLocale } from "@/utils/uiLocale";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
@@ -26,12 +27,28 @@ const {
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 const rssHref = getAssetPath("rss.xml");
+const uiLocale = getUiLocale(Astro.url.pathname);
+const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const _pn = Astro.url.pathname;
+let altEn: string | null = null;
+let altZh: string | null = null;
+const _m = _pn.match(/\/posts\/(en|zh)\/(.+?)\/?$/);
+if (_m) {
+  altEn = new URL(`${basePath}posts/en/${_m[2]}/`, Astro.site).href;
+  altZh = new URL(`${basePath}posts/zh/${_m[2]}/`, Astro.site).href;
+} else if (new RegExp(`^${basePath}en/?$`).test(_pn)) {
+  altEn = new URL(`${basePath}en/`, Astro.site).href;
+  altZh = new URL(`${basePath}zh/`, Astro.site).href;
+} else if (new RegExp(`^${basePath}zh/?$`).test(_pn)) {
+  altEn = new URL(`${basePath}en/`, Astro.site).href;
+  altZh = new URL(`${basePath}zh/`, Astro.site).href;
+}
 ---
 
 <!doctype html>
 <html
   dir={site.dir ?? "ltr"}
-  lang={Astro.currentLocale ?? site.lang}
+  lang={uiLocale === "zh" ? "zh-CN" : (site.lang ?? "en")}
   class="overflow-y-scroll motion-safe:scroll-smooth"
 >
   <head>
@@ -39,6 +56,9 @@ const rssHref = getAssetPath("rss.xml");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
     <link rel="canonical" href={canonicalURL} />
+    {altEn && <link rel="alternate" hreflang="en" href={altEn} />}
+    {altZh && <link rel="alternate" hreflang="zh-CN" href={altZh} />}
+    {altEn && <link rel="alternate" hreflang="x-default" href={altEn} />}
     <meta name="generator" content={Astro.generator} />
 
     <!-- Font -->
@@ -55,7 +75,8 @@ const rssHref = getAssetPath("rss.xml");
     <link rel="sitemap" href={getAssetPath("sitemap-index.xml")} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.url.pathname.includes("/posts/") ? "article" : "website"} />
+    <meta property="og:locale" content={uiLocale === "zh" ? "zh_CN" : "en_US"} />
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

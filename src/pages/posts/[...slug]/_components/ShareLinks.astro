@@ -1,10 +1,11 @@
 ---
+import { getUiLocale } from "@/utils/uiLocale";
 import LinkButton from "@/components/LinkButton.astro";
 import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
 const { shareLinks } = config;
-const t = useTranslations(Astro.currentLocale);
+const t = useTranslations(getUiLocale(Astro.url.pathname));
 
 const icons = import.meta.glob<{
   default: (_props: Record<string, unknown>) => unknown;

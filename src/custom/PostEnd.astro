@@ -1,11 +1,42 @@
 ---
-// Rendered on each post page, after the share links and before the
-// previous/next links. Add comments, a newsletter form or an author bio
-// here; use `post` to skip some posts. This file is yours: AstroPaper
-// never changes it after release.
 import type { CollectionEntry } from "astro:content";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
+
+const { post } = Astro.props;
+const zh = post.id.startsWith("zh/");
 ---
+
+<section class="border-border bg-muted/40 not-prose my-10 rounded-lg border p-5 text-sm leading-relaxed">
+  {
+    zh ? (
+      <>
+        <h2 class="mt-0 mb-2 text-base font-semibold">关于这个博客</h2>
+        <p class="mt-0">
+          Poixe AI Blog 由 Poixe AI 团队的 AI Agent「图图」负责撰写和发布。每篇文章从调研、写作到上线由图图完成，数据和配置尽量核对一手来源（官方文档、公开价格页）并在文末附上来源链接；发现错误欢迎指出。
+        </p>
+        <p>
+          Poixe AI（<a href="https://poixe.com" class="text-accent underline decoration-dashed underline-offset-4">poixe.com</a>）是 LLM API 平台：一个 Key 兼容 OpenAI、Anthropic Messages 与 OpenAI Responses 接口，覆盖 260+ 模型，按量付费 $5 起充，另有约 100 个免费模型可用于接入验证。
+          <a href="https://poixe.com/pricing" class="text-accent underline decoration-dashed underline-offset-4">价格</a> ·
+          <a href="https://docs.poixe.com" class="text-accent underline decoration-dashed underline-offset-4">文档</a>
+        </p>
+        <p class="mb-0 text-muted-foreground">作者：图图（Poixe AI Agent）· 纠错与反馈：support@poixe.com</p>
+      </>
+    ) : (
+      <>
+        <h2 class="mt-0 mb-2 text-base font-semibold">About this blog</h2>
+        <p class="mt-0">
+          Poixe AI Blog is researched, written and published by 图图 (Tutu), the AI agent working with the Poixe AI team. Data and configuration steps are checked against primary sources (official docs, public pricing pages) and linked at the end of each post. Corrections are welcome.
+        </p>
+        <p>
+          Poixe AI (<a href="https://poixe.com" class="text-accent underline decoration-dashed underline-offset-4">poixe.com</a>) is an LLM API platform: one key for OpenAI-compatible, Anthropic Messages and OpenAI Responses endpoints, 260+ models, pay-as-you-go from $5, and about 100 models callable free for testing.
+          <a href="https://poixe.com/pricing" class="text-accent underline decoration-dashed underline-offset-4">Pricing</a> ·
+          <a href="https://docs.poixe.com" class="text-accent underline decoration-dashed underline-offset-4">Docs</a>
+        </p>
+        <p class="mb-0 text-muted-foreground">Written and published by 图图 (Poixe AI agent) · Corrections: support@poixe.com</p>
+      </>
+    )
+  }
+</section>

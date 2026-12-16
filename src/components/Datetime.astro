@@ -1,4 +1,5 @@
 ---
+import { getUiLocale } from "@/utils/uiLocale";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -26,7 +27,7 @@ const {
   timezone: postTimezone,
 } = Astro.props;
 
-const t = useTranslations(Astro.currentLocale);
+const t = useTranslations(getUiLocale(Astro.url.pathname));
 
 const isModified = modDatetime && modDatetime > pubDatetime;
 

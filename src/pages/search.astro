@@ -1,4 +1,5 @@
 ---
+import { getUiLocale } from "@/utils/uiLocale";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import "@pagefind/default-ui/css/ui.css";
 import Layout from "@/layouts/Layout.astro";
@@ -24,7 +25,7 @@ const backUrl = config.features.showBackButton
 
 const pagefindBundlePath = getAssetPath("pagefind/");
 
-const t = useTranslations(locale);
+const t = useTranslations(getUiLocale(Astro.url.pathname));
 ---
 
 <Layout title={`${t.pages.searchTitle} | ${config.site.title}`}>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+
+const LANG = "zh";
+const posts = (await getCollection("posts")).filter(
+  p => !p.data.draft && p.id.startsWith(LANG + "/")
+);
+const sortedPosts = getSortedPosts(posts);
+---
+<Layout title="文章 | Poixe AI Blog">
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="文章" pageDesc="Poixe AI 团队发布的全部文章。">
+    <ul>
+      {sortedPosts.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

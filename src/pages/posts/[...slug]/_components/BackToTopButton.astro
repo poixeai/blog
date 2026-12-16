@@ -1,4 +1,5 @@
 ---
+import { getUiLocale } from "@/utils/uiLocale";
 import type { MarkdownHeading } from "astro";
 import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
 import IconListTree from "@/assets/icons/IconListTree.svg";
@@ -10,7 +11,7 @@ import TocList from "./TocList.astro";
 type Props = { headings?: MarkdownHeading[] };
 
 const { headings = [] } = Astro.props;
-const t = useTranslations(Astro.currentLocale);
+const t = useTranslations(getUiLocale(Astro.url.pathname));
 const withToc = hasToc(headings);
 const items = withToc ? buildTocTree(headings) : [];
 ---
