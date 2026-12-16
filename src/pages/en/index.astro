@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+
+const LANG = "en";
+const posts = (await getCollection("posts")).filter(
+  p => !p.data.draft && p.id.startsWith(LANG + "/")
+);
+const sortedPosts = getSortedPosts(posts);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Poixe AI Blog — English" description="Guides and notes from the Poixe AI team on LLM API gateways, Claude Code, Codex CLI, free models and API pricing.">
+  <Header />
+  <main id="main-content" data-layout="index" data-home-path={`${base}en/`} class="app-layout my-1">
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">Poixe AI Blog</h1>
+      <p>Guides and notes from the Poixe AI team on LLM API gateways, Claude Code, Codex CLI, free models and API pricing.</p>
+      <p class="mt-2">Platform: <a class="underline decoration-dashed underline-offset-4 hover:text-accent" href="https://poixe.com">poixe.com</a> · <a class="underline decoration-dashed underline-offset-4 hover:text-accent" href="https://poixe.com/pricing">Pricing</a> · <a class="underline decoration-dashed underline-offset-4 hover:text-accent" href="https://docs.poixe.com">Docs</a></p>
+    </section>
+    <section id="recent-posts" class="pt-12 pb-6">
+      <h2 class="text-2xl font-semibold tracking-wide">Recent posts</h2>
+      <ul>
+        {sortedPosts.map(data => (<Card variant="h3" {...data} />))}
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>

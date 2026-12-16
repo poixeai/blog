@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Poixe AI Blog" description="Guides and notes from the Poixe AI team on LLM API gateways, Claude Code, Codex CLI, free models and API pricing.">
+  <Header />
+  <main id="main-content" data-layout="index" class="app-layout my-1">
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">Poixe AI Blog</h1>
+      <p>Guides and notes from the Poixe AI team on LLM API gateways, Claude Code, Codex CLI, free models and API pricing.</p>
+      <ul class="mt-6 space-y-2">
+        <li><a class="text-accent underline decoration-dashed underline-offset-4" href={`${base}en/`}>English →</a></li>
+        <li><a class="text-accent underline decoration-dashed underline-offset-4" href={`${base}zh/`}>中文 →</a></li>
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>
