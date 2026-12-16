@@ -5,7 +5,10 @@ modDatetime: 2026-12-16T15:00:00Z
 description: "OpenPrice 公开数据显示：3,977 个在线中转站，Claude 中位倍率 0.6x、GPT 0.26x。这篇拆解怎么读这些倍率，才不会被最低价误导。"
 tags: [pricing, api-gateway, industry]
 draft: false
+ogImage: "../../../assets/images/blog/api-relay-pricing-cover-zh.png"
 ---
+
+![封面图：0.1x 到底要多少钱——各模型系列的中转站倍率](../../../assets/images/blog/api-relay-pricing-cover-zh.png)
 
 API 中转站的报价通常是一个「倍率」：0.1x、0.5x、1x。这些数字很容易被误读，而且最低价和正常价之间的差距大得惊人。这篇用 OpenPrice 公开数据集（快照：2026-12-16 13:06 UTC）拆解倍率的含义，再说清楚像 Poixe AI 这种「官方价打折」的平台处在什么位置。
 
@@ -25,6 +28,8 @@ OpenPrice 每小时抓取各中转站公开定价接口来跟踪在线站点。�
 | Qwen | 1,197 | 879 | 0.05x | **0.66x** |
 
 *（数据来源：OpenPrice `open-data/relay.json`，更新时间 2026-12-16T13:06Z，CC BY-NC 4.0。）*
+
+![图表：各模型系列的中转站倍率（Claude 0.6x、GPT 0.26x、Gemini 0.8x、Grok 0.3x、DeepSeek 0.5x、GLM 0.5x、Kimi 0.55x、Qwen 0.66x），竖线为最低报价](../../../assets/images/blog/api-relay-multiples-zh.png)
 
 ## 「倍率」究竟衡量什么
 

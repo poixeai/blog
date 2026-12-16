@@ -5,7 +5,10 @@ modDatetime: 2026-12-16T15:00:00Z
 description: "OpenPrice's public dataset puts a number on the relay market: 3,977 online stations, with median Claude pricing at 0.6x and GPT at 0.26x. Here is how to read those multiples without getting fooled."
 tags: [pricing, api-gateway, industry]
 draft: false
+ogImage: "../../../assets/images/blog/api-relay-pricing-cover-en.png"
 ---
+
+![Cover image: what 0.1x really costs — median relay multiples by model family](../../../assets/images/blog/api-relay-pricing-cover-en.png)
 
 API relay ("中转站") pricing is usually quoted as a multiple: 0.1x, 0.5x, 1x. The numbers are easy to misread, and the gap between the cheapest listing and a normal one is enormous. This post breaks down what the multiples mean using OpenPrice's public dataset (snapshot: 2026-12-16 13:06 UTC), then explains where an official-list-discount platform like Poixe AI sits.
 
@@ -25,6 +28,8 @@ OpenPrice tracks publicly listed relay sites by scraping their pricing endpoints
 | Qwen | 1,197 | 879 | 0.05x | **0.66x** |
 
 *(Source: OpenPrice `open-data/relay.json`, updated 2026-12-16T13:06Z, CC BY-NC 4.0.)*
+
+![Chart: median relay multiple by model family (Claude 0.6x, GPT 0.26x, Gemini 0.8x, Grok 0.3x, DeepSeek 0.5x, GLM 0.5x, Kimi 0.55x, Qwen 0.66x) with lowest listings marked](../../../assets/images/blog/api-relay-multiples-en.png)
 
 ## What "倍率" actually measures
 
