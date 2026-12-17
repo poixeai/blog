@@ -60,6 +60,10 @@ print(resp.choices[0].message.content)
 
 这是被问得最多的一步。Poixe 的充值文档把充值分两条路：
 
+![Poixe 文档 Billing Top-Up 页面的 Payment channels 章节](../../../assets/images/blog/openai-api-china-2.png)
+
+*Poixe 充值文档，2026-12-17 截取：在线充值由 Stripe 提供支持，页面列出 Link、银行卡、ACH、支付宝、微信支付。*
+
 | 方式 | 文档里写的（2026-12-17） |
 |---|---|
 | 在线充值 | 自助下单，由 Stripe 提供支付支持。页面说通常包括 Link、银行卡（Visa / Mastercard 等）、ACH 转账、支付宝、微信支付——最终以支付页展示为准。 |

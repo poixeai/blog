@@ -60,6 +60,10 @@ Model names are checked against `GET https://api.poixe.com/v1/models`. On 2026-1
 
 Poixe's billing docs describe two top-up paths, and the payment section is the part people ask about most:
 
+![Poixe docs Billing Top-Up page, Payment channels section](../../../assets/images/blog/openai-api-china-2.png)
+
+*From Poixe's Billing Top-Up docs, captured 2026-12-17: online top-up runs through Stripe and the page lists Link, bank cards, ACH, Alipay and WeChat Pay.*
+
 | Method | What the docs say (2026-12-17) |
 |---|---|
 | Online top-up | Self-service, powered by Stripe. The page says supported methods "usually include" Link, bank cards (Visa / Mastercard), ACH transfer, Alipay and WeChat Pay — the payment page is the final word. |
