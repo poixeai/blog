@@ -26,6 +26,10 @@ Bring Your Own Key（BYOK）把任何兼容的模型服务接进来，同时保�
 
 官方流程一共七步，前六步每台机器做一次。
 
+![VS Code 文档「Add a custom endpoint model」章节：七步流程和 chatLanguageModels.json 示例](../../../assets/images/blog/vscode-copilot-custom-endpoint-2.png)
+
+*VS Code 文档里 Custom Endpoint 的七步流程和配置示例。来源：code.visualstudio.com，2026-12-20 截图。*
+
 1. 打开 Language Models 编辑器：点模型选择器里的齿轮图标，或命令面板运行 **Chat: Manage Language Models**。
 2. 选 **Add Models**，再选 **Custom Endpoint**。
 3. 输入分组名——模型选择器里显示的那个标签，比如 `Poixe AI`。

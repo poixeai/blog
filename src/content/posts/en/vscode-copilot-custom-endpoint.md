@@ -26,6 +26,10 @@ Also worth knowing: the Custom Endpoint provider replaces the old OpenAI Compati
 
 The official flow is seven steps; steps 1–6 are the part you do once per machine.
 
+![VS Code documentation section "Add a custom endpoint model": seven steps and a chatLanguageModels.json example](../../../assets/images/blog/vscode-copilot-custom-endpoint-2.png)
+
+*VS Code's docs for the Custom Endpoint provider: the seven steps and an example config. Source: code.visualstudio.com, captured 2026-12-20.*
+
 1. Open the Language Models editor: click the gear icon in the model picker, or run **Chat: Manage Language Models** from the Command Palette.
 2. Select **Add Models**, then **Custom Endpoint**.
 3. Enter a group name — this is the label shown in the model picker (for example `Poixe AI`).
