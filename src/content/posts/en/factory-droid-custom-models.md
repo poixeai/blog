@@ -55,6 +55,10 @@ Add this to `~/.factory/settings.json` (keep whatever else is already in the fil
 
 Then export the key in your shell (`export POIXE_API_KEY=...`). The `${VAR_NAME}` syntax is expanded by Droid from the environment, so the key never lands in the file. `baseUrl` for Poixe is `https://api.poixe.com/v1` — that is the OpenAI-compatible Chat Completions base; Droid appends the path.
 
+![Factory docs — Custom Models (BYOK): three ways to add a model and the customModels config reference](../../../assets/images/blog/factory-droid-custom-models-2.png)
+
+*Factory's Custom Models (BYOK) docs: CLI, desktop app and settings-file paths, plus the `customModels` JSON. Source: docs.factory.ai/model-independence/byok, captured 2026-12-20.*
+
 The provider table in the docs has four types, and the choice determines the wire format:
 
 | `provider` | API format | Use for Poixe when |

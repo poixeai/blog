@@ -53,6 +53,10 @@ Factory 的 Droid 是一个带桌面端的 Agent 编程 CLI，官方模型按「
 
 然后在 shell 里导出 Key：`export POIXE_API_KEY=...`。`${VAR_NAME}` 会由 Droid 从环境变量展开，Key 不用写进文件。Poixe 的 `baseUrl` 是 `https://api.poixe.com/v1`（OpenAI Chat Completions 兼容基地址），路径由 Droid 自己拼。
 
+![Factory 文档 Custom Models (BYOK)：三种添加方式与 customModels 配置示例](../../../assets/images/blog/factory-droid-custom-models-2.png)
+
+*Factory 的 Custom Models (BYOK) 文档：CLI、桌面端和配置文件三条路径，以及 `customModels` JSON 配置。来源：docs.factory.ai/model-independence/byok，2026-12-20 截图。*
+
 文档里一共四种 `provider`，选哪个决定了请求的线格式：
 
 | `provider` | 接口格式 | 接 Poixe 时怎么用 |
