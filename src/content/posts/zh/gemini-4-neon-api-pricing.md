@@ -32,6 +32,10 @@ Gemini 4 Neon（`gemini-4-neon`）是 Gemini 4 家族里的中间档：2026 年 
 
 Batch 和 Flex 是标准价的一半，Priority 是 1.8 倍；Contributor 是邀请制 5 折，代价是 Google 可以用你的提示词训练。
 
+![Google Gemini Neon 官方定价页截图](../../../assets/images/blog/gemini-4-neon-api-pricing-2.png)
+
+*Google 定价页的 Gemini Neon 一节（截图于 2026-12-20）：输入 $3.00、输出 $15.00、缓存输入 $0.15，免费档 Not available。*
+
 ## Poixe 上的价格：输入 $2.40、输出 $12.00
 
 Poixe 的计费文档写得明白：先用厂商官方价算出官方成本，再乘平台折扣，最后从美元余额里扣。2026-12-20 付费模型的平台折扣是 **8.0 折（× 0.8）**：

@@ -32,6 +32,10 @@ Three details matter more than the headline number:
 
 Batch and Flex are half of Standard; Priority is 1.8×; the Contributor tier is invite-only at 50% off and lets Google train on your prompts.
 
+![Google's pricing page for Gemini Neon](../../../assets/images/blog/gemini-4-neon-api-pricing-2.png)
+
+*Google's pricing page for Gemini Neon, captured 2026-12-20: $3.00 in, $15.00 out, $0.15 cached input, free tier "Not available".*
+
 ## What Gemini 4 Neon costs on Poixe: $2.40 in, $12.00 out
 
 Poixe's billing doc describes a three-step charge: compute the official cost from the provider's list price, apply the platform discount, then deduct from your USD balance. On 2026-12-20 the platform discount for paid models is **8.0折 (× 0.8)**, so:
