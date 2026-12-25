@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 配置 DeepSeek：API Key、ANTHROPIC_BASE_URL 与模型名怎么写（2026）"
 pubDatetime: 2026-12-17T06:00:00Z
-modDatetime: 2026-12-17T06:00:00Z
+modDatetime: 2026-12-25T08:35:00Z
 description: "Claude Code 接 DeepSeek 不用装路由器：DeepSeek 官方自带 Anthropic 格式接口。环境变量怎么配、deepseek-flash 和 deepseek-v4-pro 选哪个、错峰价格，以及常见报错怎么修。"
 tags: [claude-code, deepseek, api-gateway, configuration]
 draft: false
@@ -77,16 +77,16 @@ DeepSeek 按每百万 token 美元计价，**高峰时段是错峰的 2 倍**。
 
 ## 走中转站也一样能配
 
-Poixe AI 的 Anthropic Messages 地址是 `https://api.poixe.com`（**不带 `/v1`**），计费是**官方价 × 0.8**。2026-12-17 实测它的 `/v1/models` 有 **186 个模型**，其中就有 `deepseek-flash`、`deepseek-v4-flash`、`deepseek-v4-pro`。写法一样：
+Poixe AI 的 Anthropic Messages 地址是 `https://api.poixe.com`（**不带 `/v1`**），计费是**官方价 × 0.8**。2026-12-17 实测它的 `/v1/models` 有 **186 个模型**（2026-12-25 为 188 个），其中就有 `deepseek-flash`、`deepseek-v4-flash`、`deepseek-v4-pro`。写法一样，但**模型名要带厂商前缀**：
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.poixe.com
 export ANTHROPIC_API_KEY=$POIXE_API_KEY
-export ANTHROPIC_MODEL=deepseek-flash
+export ANTHROPIC_MODEL=deepseek/deepseek-flash
 claude
 ```
 
-走中转时模型名用 `/v1/models` 里的原样 ID——`[1m]` 是 DeepSeek 官方接口的简写，别抄过来。Poixe 按「用户 + 模型」做提示缓存亲和，重复上下文照样按缓存命中价计费；一个余额可以同时调 Claude、GPT、Gemini，$5 起充，主接口单请求 120 秒超时。
+走中转时模型名不能直接用 `/v1/models` 里的裸 ID——裸 ID 在 Anthropic Messages 端点会报 `400 Model deepseek-flash is not allowed for provider default under relay format anthropic_messages`，要写 `厂商/模型名`（`deepseek/deepseek-flash`），详见[《Claude Code 接 DeepSeek 报 400》](https://poixeai.github.io/blog/posts/zh/claude-code-deepseek-model-prefix/)。`[1m]` 是 DeepSeek 官方接口的简写，别抄过来。Poixe 按「用户 + 模型」做提示缓存亲和，重复上下文照样按缓存命中价计费；一个余额可以同时调 Claude、GPT、Gemini，$5 起充，主接口单请求 120 秒超时。
 
 ## 配了用不了的几种情况
 
@@ -103,7 +103,7 @@ claude
 | 需求 | 配置 |
 |---|---|
 | DeepSeek 直连、1M 上下文 | `ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic`，`ANTHROPIC_MODEL=deepseek-flash[1m]` |
-| 官方价 8 折 + 一个 Key 通吃 | `ANTHROPIC_BASE_URL=https://api.poixe.com`，`ANTHROPIC_MODEL=deepseek-flash` |
+| 官方价 8 折 + 一个 Key 通吃 | `ANTHROPIC_BASE_URL=https://api.poixe.com`，`ANTHROPIC_MODEL=deepseek/deepseek-flash` |
 | 最省的一档 | `deepseek-flash` 错峰，$0.15 / $0.60 每百万 |
 
 ## 参考来源

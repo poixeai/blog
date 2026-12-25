@@ -1,7 +1,7 @@
 ---
 title: "Claude Code with DeepSeek: API key, ANTHROPIC_BASE_URL and model names (2026)"
 pubDatetime: 2026-12-17T06:00:00Z
-modDatetime: 2026-12-17T06:00:00Z
+modDatetime: 2026-12-25T08:35:00Z
 description: "How to run Claude Code on DeepSeek: the Anthropic-format base URL, the env vars DeepSeek documents, deepseek-flash vs deepseek-v4-pro, peak/off-peak pricing, and fixes for the common errors."
 tags: [claude-code, deepseek, api-gateway, configuration]
 draft: false
@@ -77,16 +77,16 @@ A coding task with 200K input tokens (80% cache hits) and 10K output tokens cost
 
 ## Running the same thing through an API relay
 
-Poixe AI exposes the Anthropic Messages protocol at `https://api.poixe.com` (no `/v1`) and bills **official price × 0.8**. Its model list on 2026-12-17 contained **186 models**, including `deepseek-flash`, `deepseek-v4-flash` and `deepseek-v4-pro`. The setup is the same shape:
+Poixe AI exposes the Anthropic Messages protocol at `https://api.poixe.com` (no `/v1`) and bills **official price × 0.8**. Its model list on 2026-12-17 contained **186 models** (188 on 2026-12-25), including `deepseek-flash`, `deepseek-v4-flash` and `deepseek-v4-pro`. The setup is the same shape, except the model name needs the provider prefix:
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.poixe.com
 export ANTHROPIC_API_KEY=$POIXE_API_KEY
-export ANTHROPIC_MODEL=deepseek-flash
+export ANTHROPIC_MODEL=deepseek/deepseek-flash
 claude
 ```
 
-On a relay, use the plain model ID from `/v1/models` — the `[1m]` suffix is DeepSeek's own endpoint shorthand, and the relay keeps prompt-cache affinity per user + model so repeated context still bills at the cache-hit rate. One balance covers Claude, GPT and Gemini IDs too, minimum top-up is $5, and the main endpoint has a 120-second request cap.
+On a relay, the bare ID from `/v1/models` fails on the Anthropic endpoint with `400 Model deepseek-flash is not allowed for provider default under relay format anthropic_messages` — use `provider/model`, i.e. `deepseek/deepseek-flash`; the [model-prefix guide](https://poixeai.github.io/blog/posts/en/claude-code-deepseek-model-prefix/) has the full test matrix. The `[1m]` suffix is DeepSeek's own endpoint shorthand, so do not copy it. The relay keeps prompt-cache affinity per user + model so repeated context still bills at the cache-hit rate. One balance covers Claude, GPT and Gemini IDs too, minimum top-up is $5, and the main endpoint has a 120-second request cap.
 
 ## "Not working" fixes
 
@@ -103,7 +103,7 @@ On a relay, use the plain model ID from `/v1/models` — the `[1m]` suffix is De
 | Goal | Config |
 |---|---|
 | DeepSeek direct, 1M context | `ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic`, `ANTHROPIC_MODEL=deepseek-flash[1m]` |
-| DeepSeek at 20% off + one key for everything | `ANTHROPIC_BASE_URL=https://api.poixe.com`, `ANTHROPIC_MODEL=deepseek-flash` |
+| DeepSeek at 20% off + one key for everything | `ANTHROPIC_BASE_URL=https://api.poixe.com`, `ANTHROPIC_MODEL=deepseek/deepseek-flash` |
 | Cheapest tier | `deepseek-flash` off-peak, $0.15 / $0.60 per 1M |
 
 ## Sources
