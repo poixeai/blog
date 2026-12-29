@@ -31,7 +31,7 @@ Poixe takes the vendor's official per-token price, multiplies by the platform di
 
 ![Poixe pricing page showing 8.0 discount badges and struck-through list prices](../../../assets/images/blog/llm-api-price-calculator-2027-2.png)
 
-*The source of the 0.8 figure: the pricing page prints the list price struck through and the discounted price next to an 8.0 discount badge. Screenshot by the author, 2026-12-29.*
+*The source of the 0.8 figure: the Claude tab of Poixe's pricing page, with the list price struck through next to the discounted price and an 8.0 discount badge. Screenshot by the author, 2026-12-29.*
 
 | Model | List in / out | Poixe in / out | Poixe cached in |
 | :--- | ---: | ---: | ---: |
