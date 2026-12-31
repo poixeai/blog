@@ -1,5 +1,5 @@
 ---
-title: "LeCun asked for one example of something he got wrong about LLMs. Someone built yann.ml with eighteen — and the chat site tested the models himself (December 2026)"
+title: "LeCun asked for one example of something he got wrong about LLMs. Someone built yann.ml with eighteen — and tested the models to back it up (December 2026)"
 pubDatetime: 2026-12-31T09:32:00Z
 modDatetime: 2026-12-31T09:32:00Z
 description: "After Yann LeCun's December 5 challenge, Mikhail Samin published yann.ml: 18 dated claims LeCun made about what LLMs cannot do, each paired with a counterexample. LeCun replied on Dec 28; the site answered with IntPhys 2 numbers (GPT-6.3 Astra 98.3%) and a harder table test where GPT-6.1 Sol and Claude Opus 5.6 scored 20/20."
